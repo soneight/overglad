@@ -1,20 +1,20 @@
 #ifndef SON8_OVERGLAD_V4_3_HXX
 #define SON8_OVERGLAD_V4_3_HXX
 
-#ifndef          SON8_OVERGLAD_DEFINED
-#define          SON8_OVERGLAD_DEFINED
-#define      SON8_OVERGLAD_VERSION_1_1
-#define      SON8_OVERGLAD_VERSION_1_5
-#define      SON8_OVERGLAD_VERSION_2_1
-#define      SON8_OVERGLAD_VERSION_3_3
-#define      SON8_OVERGLAD_VERSION_4_3
-#define     SON8_OVERGLAD_PROFILE_CORE
+#ifndef           SON8_OVERGLAD_DEFINED
+#define           SON8_OVERGLAD_DEFINED
+#define       SON8_OVERGLAD_VERSION_1_1
+#define       SON8_OVERGLAD_VERSION_1_5
+#define       SON8_OVERGLAD_VERSION_2_1
+#define       SON8_OVERGLAD_VERSION_3_3
+#define       SON8_OVERGLAD_VERSION_4_3
+#define      SON8_OVERGLAD_PROFILE_CORE
 #define SON8_OVERGLAD_VERSION 0x0403CEu
-#include      <son8/overglad/v1_1.hxx>
-#include      <son8/overglad/v1_5.hxx>
-#include      <son8/overglad/v2_1.hxx>
-#include      <son8/overglad/v3_3.hxx>
-#endif         //SON8_OVERGLAD_DEFINED
+#include       <son8/overglad/v1_1.hxx>
+#include       <son8/overglad/v1_5.hxx>
+#include       <son8/overglad/v2_1.hxx>
+#include       <son8/overglad/v3_3.hxx>
+#endif                // OVERGLAD GUARD
 
 namespace son8::overglad {
     // CORE
@@ -334,43 +334,43 @@ namespace son8::overglad {
     {  glProgramUniformMatrix4x3dv( program, location, count, transpose, value ); }
     SON8_OVERGLAD_DEPR shader_storage_block_binding( GLuint program, GLuint storageBlockIndex, GLuint storageBlockBinding )
     { glShaderStorageBlockBinding( program, storageBlockIndex, storageBlockBinding ); }
-    SON8_OVERGLAD_DEPR get_subroutine_index( GLuint program, GLenum shadertype, GLchar const *name )
-    { return glGetSubroutineIndex( program, shadertype, name ); }
-    SON8_OVERGLAD_DEPR get_active_subroutine_name( GLuint program, GLenum shadertype, GLuint index,
+    SON8_OVERGLAD_DEPR get_subroutine_index( GLuint program, GLenum shaderType, GLchar const *name )
+    { return glGetSubroutineIndex( program, shaderType, name ); }
+    SON8_OVERGLAD_DEPR get_active_subroutine_name( GLuint program, GLenum shaderType, GLuint index,
         GLsizei bufSize, GLsizei *length, GLchar *name )
-    { glGetActiveSubroutineName( program, shadertype, index, bufSize, length, name ); }
-    SON8_OVERGLAD_DEPR get_subroutine_uniform_location( GLuint program, GLenum shadertype, GLchar const *name )
-    { return glGetSubroutineUniformLocation( program, shadertype, name ); }
-    SON8_OVERGLAD_DEPR get_active_subroutine_uniform_name( GLuint program, GLenum shadertype, GLuint index,
+    { glGetActiveSubroutineName( program, shaderType, index, bufSize, length, name ); }
+    SON8_OVERGLAD_DEPR get_subroutine_uniform_location( GLuint program, GLenum shaderType, GLchar const *name )
+    { return glGetSubroutineUniformLocation( program, shaderType, name ); }
+    SON8_OVERGLAD_DEPR get_active_subroutine_uniform_name( GLuint program, GLenum shaderType, GLuint index,
         GLsizei bufSize, GLsizei *length, GLchar *name )
-    { glGetActiveSubroutineUniformName( program, shadertype, index, bufSize, length, name ); }
-    SON8_OVERGLAD_DEPR get_active_subroutine_uniform( GLuint program, GLenum shadertype, GLuint index,
+    { glGetActiveSubroutineUniformName( program, shaderType, index, bufSize, length, name ); }
+    SON8_OVERGLAD_DEPR get_active_subroutine_uniform( GLuint program, GLenum shaderType, GLuint index,
         GLenum pname, GLint *values )
-    { glGetActiveSubroutineUniformiv( program, shadertype, index, pname, values ); }
-    SON8_OVERGLAD_DEPR uniform_subroutine( GLenum shadertype, GLsizei count, GLuint const *indices )
-    { glUniformSubroutinesuiv( shadertype, count, indices ); }
+    { glGetActiveSubroutineUniformiv( program, shaderType, index, pname, values ); }
+    SON8_OVERGLAD_DEPR uniform_subroutine( GLenum shaderType, GLsizei count, GLuint const *indices )
+    { glUniformSubroutinesuiv( shaderType, count, indices ); }
     SON8_OVERGLAD_DEPR memory_barrier( GLbitfield barriers )
     { glMemoryBarrier( barriers ); }
     SON8_OVERGLAD_DEPR get_pipeline( GLuint pipeline, GLenum pname, GLint *params )
     { glGetProgramPipelineiv( pipeline, pname, params ); }
     SON8_OVERGLAD_DEPR get_pipeline_info_log( GLuint pipeline, GLsizei bufSize, GLsizei *length, GLchar *infoLog )
     { glGetProgramPipelineInfoLog( pipeline, bufSize, length, infoLog ); }
-    SON8_OVERGLAD_DEPR get_shader_precision_format( GLenum shadertype, GLenum precisiontype, GLint *range, GLint *precision )
-    { glGetShaderPrecisionFormat( shadertype, precisiontype, range, precision ); }
+    SON8_OVERGLAD_DEPR get_shader_precision_format( GLenum shaderType, GLenum precisionType, GLint *range, GLint *precision )
+    { glGetShaderPrecisionFormat( shaderType, precisionType, range, precision ); }
     SON8_OVERGLAD_DEPR get_uniform( GLuint program, GLint location, GLdouble *params )
     { glGetUniformdv( program, location, params ); }
-    SON8_OVERGLAD_DEPR get_uniform_subroutine( GLenum shadertype, GLint location, GLuint *params )
-    { glGetUniformSubroutineuiv( shadertype, location, params ); }
-    SON8_OVERGLAD_DEPR get_program_stage( GLuint program, GLenum shadertype, GLenum pname, GLint *params )
-    { glGetProgramStageiv( program, shadertype, pname, params ); }
+    SON8_OVERGLAD_DEPR get_uniform_subroutine( GLenum shaderType, GLint location, GLuint *params )
+    { glGetUniformSubroutineuiv( shaderType, location, params ); }
+    SON8_OVERGLAD_DEPR get_program_stage( GLuint program, GLenum shaderType, GLenum pname, GLint *params )
+    { glGetProgramStageiv( program, shaderType, pname, params ); }
 
     // Chapter 8: Textures and Samplers
 
     SON8_OVERGLAD_DEPR tex_buffer_range( GLenum target, GLenum internalformat, GLuint buffer, GLintptr offset, GLsizeiptr size )
     { glTexBufferRange( target, internalformat, buffer, offset, size ); }
-    SON8_OVERGLAD_DEPR texture_view( GLuint texture, GLenum target, GLuint origtexture, GLenum internalformat,
-        GLuint minlevel, GLuint numlevels, GLuint minlayer, GLuint numlayers )
-    { glTextureView( texture, target, origtexture, internalformat, minlayer, numlayers, minlevel, numlevels ); }
+    SON8_OVERGLAD_DEPR texture_view( GLuint texture, GLenum target, GLuint textureOriginal, GLenum internalformat,
+        GLuint minLevel, GLuint numLevels, GLuint minLayer, GLuint numLayers )
+    { glTextureView( texture, target, textureOriginal, internalformat, minLayer, numLayers, minLevel, numLevels ); }
     SON8_OVERGLAD_DEPR tex_storage( GLenum target, GLsizei levels, GLenum internalformat,
         GLsizei width )
     { glTexStorage1D( target, levels, internalformat, width ); }
@@ -381,14 +381,14 @@ namespace son8::overglad {
         GLsizei width, GLsizei height, GLsizei depth )
     { glTexStorage3D( target, levels, internalformat, width, height, depth ); }
     SON8_OVERGLAD_DEPR tex_storage_multisample( GLenum target, GLsizei samples, GLenum internalformat,
-        GLsizei width, GLsizei height, GLboolean fixedsamplelocations )
-    { glTexStorage2DMultisample( target, samples, internalformat, width, height, fixedsamplelocations ); }
+        GLsizei width, GLsizei height, GLboolean isFixedSampleLocations )
+    { glTexStorage2DMultisample( target, samples, internalformat, width, height, isFixedSampleLocations ); }
     SON8_OVERGLAD_DEPR tex_storage_multisample( GLenum target, GLsizei samples, GLenum internalformat,
-        GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedsamplelocations )
-    { glTexStorage3DMultisample( target, samples, internalformat, width, height, depth, fixedsamplelocations ); }
+        GLsizei width, GLsizei height, GLsizei depth, GLboolean isFixedSampleLocations )
+    { glTexStorage3DMultisample( target, samples, internalformat, width, height, depth, isFixedSampleLocations ); }
     SON8_OVERGLAD_DEPR invalidate_tex_sub_image( GLuint texture, GLint level,
-        GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth )
-    { glInvalidateTexSubImage( texture, level, xoffset, yoffset, zoffset, width, height, depth ); }
+        GLint offsetX, GLint offsetY, GLint offsetZ, GLsizei width, GLsizei height, GLsizei depth )
+    { glInvalidateTexSubImage( texture, level, offsetX, offsetY, offsetZ, width, height, depth ); }
     SON8_OVERGLAD_DEPR invalidate_tex_image( GLuint texture, GLint level )
     { glInvalidateTexImage( texture, level ); }
     SON8_OVERGLAD_DEPR bind_image_texture( GLuint unit, GLuint texture, GLint level,
@@ -422,32 +422,32 @@ namespace son8::overglad {
     { glVertexAttribL3dv( index, v ); }
     SON8_OVERGLAD_DEPR vertex_attrib_L_4( GLuint index, GLdouble const *v )
     { glVertexAttribL4dv( index, v ); }
-    SON8_OVERGLAD_DEPR vertex_attrib_format( GLuint attribindex, GLint size, GLenum type, GLboolean normalized, GLuint relativeoffset )
-    { glVertexAttribFormat( attribindex, size, type, normalized, relativeoffset ); }
-    SON8_OVERGLAD_DEPR vertex_attrib_I_format( GLuint attribindex, GLint size, GLenum type, GLuint relativeoffset )
-    { glVertexAttribIFormat( attribindex, size, type, relativeoffset ); }
-    SON8_OVERGLAD_DEPR vertex_attrib_L_format( GLuint attribindex, GLint size, GLenum type, GLuint relativeoffset )
-    { glVertexAttribLFormat( attribindex, size, type, relativeoffset ); }
-    SON8_OVERGLAD_DEPR bind_vertex_buffer( GLuint bindingindex, GLuint buffer, GLintptr offset, GLsizei stride )
-    { glBindVertexBuffer( bindingindex, buffer, offset, stride ); }
-    SON8_OVERGLAD_DEPR vertex_attrib_binding( GLuint attribindex, GLuint bindingindex )
-    { glVertexAttribBinding( attribindex, bindingindex ); }
+    SON8_OVERGLAD_DEPR vertex_attrib_format( GLuint indexAttrib, GLint size, GLenum type, GLboolean normalized, GLuint relativeoffset )
+    { glVertexAttribFormat( indexAttrib, size, type, normalized, relativeoffset ); }
+    SON8_OVERGLAD_DEPR vertex_attrib_I_format( GLuint indexAttrib, GLint size, GLenum type, GLuint relativeoffset )
+    { glVertexAttribIFormat( indexAttrib, size, type, relativeoffset ); }
+    SON8_OVERGLAD_DEPR vertex_attrib_L_format( GLuint indexAttrib, GLint size, GLenum type, GLuint relativeoffset )
+    { glVertexAttribLFormat( indexAttrib, size, type, relativeoffset ); }
+    SON8_OVERGLAD_DEPR bind_vertex_buffer( GLuint indexBinding, GLuint buffer, GLintptr offset, GLsizei stride )
+    { glBindVertexBuffer( indexBinding, buffer, offset, stride ); }
+    SON8_OVERGLAD_DEPR vertex_attrib_binding( GLuint indexAttrib, GLuint indexBinding )
+    { glVertexAttribBinding( indexAttrib, indexBinding ); }
     SON8_OVERGLAD_DEPR vertex_attrib_L_pointer( GLuint index, GLint size, GLenum type, GLsizei stride, GLvoid const *pointer )
     { glVertexAttribLPointer( index, size, type, stride, pointer ); }
-    SON8_OVERGLAD_DEPR vertex_binding_divisor( GLuint bindingindex, GLuint divisor )
-    { glVertexBindingDivisor( bindingindex, divisor ); }
-    SON8_OVERGLAD_DEPR draw_arrays_instanced_base_instance( GLenum mode, GLint first, GLsizei count, GLsizei instancecount, GLuint baseinstance )
-    { glDrawArraysInstancedBaseInstance( mode, first, count, instancecount, baseinstance ); }
+    SON8_OVERGLAD_DEPR vertex_binding_divisor( GLuint indexBinding, GLuint divisor )
+    { glVertexBindingDivisor( indexBinding, divisor ); }
+    SON8_OVERGLAD_DEPR draw_arrays_instanced_base_instance( GLenum mode, GLint first, GLsizei count, GLsizei countInstance, GLuint baseInstance )
+    { glDrawArraysInstancedBaseInstance( mode, first, count, countInstance, baseInstance ); }
     SON8_OVERGLAD_DEPR draw_arrays_indirect( GLenum mode, GLvoid const *indirect )
     { glDrawArraysIndirect( mode, indirect ); }
     SON8_OVERGLAD_DEPR multi_draw_arrays_indirect( GLenum mode, GLvoid const *indirect, GLsizei drawcount, GLsizei stride )
     { glMultiDrawArraysIndirect( mode, indirect, drawcount, stride ); }
     SON8_OVERGLAD_DEPR draw_elements_instanced_base_instance( GLenum mode, GLsizei count, GLenum type,
-        GLvoid const *indices, GLsizei instancecount, GLuint baseinstance )
-    { glDrawElementsInstancedBaseInstance( mode, count, type, indices, instancecount, baseinstance ); }
+        GLvoid const *indices, GLsizei countInstance, GLuint baseinstance )
+    { glDrawElementsInstancedBaseInstance( mode, count, type, indices, countInstance, baseinstance ); }
     SON8_OVERGLAD_DEPR draw_elements_instanced_base_vertex_base_instance( GLenum mode, GLsizei count, GLenum type,
-        GLvoid const *indices, GLsizei instancecount, GLint basevertex, GLuint baseinstance )
-    { glDrawElementsInstancedBaseVertexBaseInstance( mode, count, type, indices, instancecount, basevertex, baseinstance ); }
+        GLvoid const *indices, GLsizei countInstance, GLint baseVertex, GLuint baseInstance )
+    { glDrawElementsInstancedBaseVertexBaseInstance( mode, count, type, indices, countInstance, baseVertex, baseInstance ); }
     SON8_OVERGLAD_DEPR draw_elements_indirect( GLenum mode, GLenum type, GLvoid const *indirect )
     { glDrawElementsIndirect( mode, type, indirect ); }
     SON8_OVERGLAD_DEPR multi_draw_elements_indirect( GLenum mode, GLenum type, GLvoid const *indirect,

@@ -1,12 +1,12 @@
 #ifndef SON8_OVERGLAD_V1_1_HXX
 #define SON8_OVERGLAD_V1_1_HXX
 
-#ifndef          SON8_OVERGLAD_DEFINED
-#define          SON8_OVERGLAD_DEFINED
-#define      SON8_OVERGLAD_VERSION_1_1
-#define     SON8_OVERGLAD_PROFILE_NONE
+#ifndef           SON8_OVERGLAD_DEFINED
+#define           SON8_OVERGLAD_DEFINED
+#define       SON8_OVERGLAD_VERSION_1_1
+#define      SON8_OVERGLAD_PROFILE_NONE
 #define SON8_OVERGLAD_VERSION 0x010100u
-#endif         //SON8_OVERGLAD_DEFINED
+#endif                // OVERGLAD GUARD
 
 #include <son8/overglad.hxx>
 
@@ -277,8 +277,8 @@ namespace son8::overglad {
     { glad_glEnd( ); }
     SON8_OVERGLAD_PROC edge_flag( GLboolean flag ) noexcept
     { glad_glEdgeFlag( flag ); }
-    SON8_OVERGLAD_PROC edge_flag( types::Array1bool const &flagv ) noexcept
-    { glad_glEdgeFlagv( flagv.data( ) ); }
+    SON8_OVERGLAD_PROC edge_flag( types::Array1bool const &flag ) noexcept
+    { glad_glEdgeFlagv( flag.data( ) ); }
     SON8_OVERGLAD_PROC vertex( GLint x, GLint y ) noexcept
     { glad_glVertex2i( x, y ); }
     SON8_OVERGLAD_PROC vertex( GLshort x, GLshort y ) noexcept
@@ -938,10 +938,10 @@ namespace son8::overglad {
     { glTexSubImage1D( target, level, x, w, format, type, data ); }
     SON8_OVERGLAD_DEPR tex_subimage( GLenum target, GLint level, GLint x, GLint y, GLsizei w, GLsizei h, GLenum format, GLenum type, GLvoid const *data )
     { glTexSubImage2D( target, level, x, y, w, h, format, type, data ); }
-    SON8_OVERGLAD_DEPR copy_tex_subimage( GLenum target, GLint level, GLint xoffset, GLint y, GLint x, GLsizei w )
-    { glCopyTexSubImage1D( target, level, xoffset, x, y, w ); }
-    SON8_OVERGLAD_DEPR copy_tex_subimage( GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint x, GLint y, GLsizei w, GLsizei h )
-    { glCopyTexSubImage2D( target, level, xoffset, yoffset, x, y, w, h ); }
+    SON8_OVERGLAD_DEPR copy_tex_subimage( GLenum target, GLint level, GLint offsetX, GLint y, GLint x, GLsizei w )
+    { glCopyTexSubImage1D( target, level, offsetX, x, y, w ); }
+    SON8_OVERGLAD_DEPR copy_tex_subimage( GLenum target, GLint level, GLint offsetX, GLint offsetY, GLint x, GLint y, GLsizei w, GLsizei h )
+    { glCopyTexSubImage2D( target, level, offsetX, offsetY, x, y, w, h ); }
     SON8_OVERGLAD_DEPR tex_parameter( GLenum target, GLenum pname, GLint param )
     { glTexParameteri( target, pname, param ); }
     SON8_OVERGLAD_DEPR tex_parameter( GLenum target, GLenum pname, GLfloat param )
@@ -983,8 +983,8 @@ namespace son8::overglad {
     { glAlphaFunc( func, ref ); }
     SON8_OVERGLAD_DEPR stencil_func( GLenum func, GLint ref, GLuint mask )
     { glStencilFunc( func, ref, mask ); }
-    SON8_OVERGLAD_DEPR stencil_op( GLenum fail, GLenum dpfail, GLenum dppass )
-    { glStencilOp( fail, dpfail, dppass ); }
+    SON8_OVERGLAD_DEPR stencil_op( GLenum fail, GLenum dpFail, GLenum dpPass )
+    { glStencilOp( fail, dpFail, dpPass ); }
     SON8_OVERGLAD_DEPR depth_func( GLenum func )
     { glDepthFunc( func ); }
     SON8_OVERGLAD_DEPR blend_func( GLenum src, GLenum dst )
@@ -1011,15 +1011,15 @@ namespace son8::overglad {
     SON8_OVERGLAD_DEPR map( GLenum type, GLdouble u1, GLdouble u2, GLint stride, GLint order, GLdouble const *points )
     { glMap1d( type, u1, u2, stride, order, points ); }
     SON8_OVERGLAD_DEPR map( GLenum target
-        , GLfloat u1, GLfloat u2, GLint ustride, GLint uorder
-        , GLfloat v1, GLfloat v2, GLint vstride, GLint vorder
+        , GLfloat u1, GLfloat u2, GLint strideU, GLint orderU
+        , GLfloat v1, GLfloat v2, GLint strideV, GLint orderV
         , GLfloat const *points )
-    { glMap2f( target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points ); }
+    { glMap2f( target, u1, u2, strideU, orderU, v1, v2, strideV, orderV, points ); }
     SON8_OVERGLAD_DEPR map( GLenum target
-        , GLdouble u1, GLdouble u2, GLint ustride, GLint uorder
-        , GLdouble v1, GLdouble v2, GLint vstride, GLint vorder
+        , GLdouble u1, GLdouble u2, GLint strideU, GLint orderU
+        , GLdouble v1, GLdouble v2, GLint strideV, GLint orderV
         , GLdouble const *points )
-    { glMap2d( target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points ); }
+    { glMap2d( target, u1, u2, strideU, orderU, v1, v2, strideV, orderV, points ); }
     SON8_OVERGLAD_DEPR eval( GLfloat arg )
     { glEvalCoord1f( arg ); }
     SON8_OVERGLAD_DEPR eval( GLdouble arg )

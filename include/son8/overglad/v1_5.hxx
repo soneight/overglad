@@ -1,14 +1,14 @@
 #ifndef SON8_OVERGLAD_V1_5_HXX
 #define SON8_OVERGLAD_V1_5_HXX
 
-#ifndef          SON8_OVERGLAD_DEFINED
-#define          SON8_OVERGLAD_DEFINED
-#define      SON8_OVERGLAD_VERSION_1_1
-#define      SON8_OVERGLAD_VERSION_1_5
-#define     SON8_OVERGLAD_PROFILE_NONE
+#ifndef           SON8_OVERGLAD_DEFINED
+#define           SON8_OVERGLAD_DEFINED
+#define       SON8_OVERGLAD_VERSION_1_1
+#define       SON8_OVERGLAD_VERSION_1_5
+#define      SON8_OVERGLAD_PROFILE_NONE
 #define SON8_OVERGLAD_VERSION 0x010500u
-#include      <son8/overglad/v1_1.hxx>
-#endif         //SON8_OVERGLAD_DEFINED
+#include       <son8/overglad/v1_1.hxx>
+#endif                // OVERGLAD GUARD
 
 namespace son8::overglad {
     // CORE
@@ -367,15 +367,15 @@ namespace son8::overglad {
         GLsizei width, GLsizei height, GLsizei depth, GLint border,
         GLenum format, GLenum type, GLvoid const *data )
     { glTexImage3D( target, level, internalformat, width, height, depth, border, format, type, data ); }
-    SON8_OVERGLAD_DEPR tex_sub_image( GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset,
+    SON8_OVERGLAD_DEPR tex_sub_image( GLenum target, GLint level, GLint offsetX, GLint offsetY, GLint offsetZ,
         GLsizei width, GLsizei height, GLsizei depth,
         GLenum format, GLenum type, GLvoid const *data )
-    { glTexSubImage3D( target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, data ); }
+    { glTexSubImage3D( target, level, offsetX, offsetY, offsetZ, width, height, depth, format, type, data ); }
     SON8_OVERGLAD_DEPR copy_tex_sub_image( GLenum target, GLint level,
-        GLint xoffset, GLint yoffset, GLint zoffset,
+        GLint offsetX, GLint offsetY, GLint offsetZ,
         GLint x, GLint y,
         GLsizei width, GLsizei height )
-    { glCopyTexSubImage3D( target, level, xoffset, yoffset, zoffset, x, y, width, height ); }
+    { glCopyTexSubImage3D( target, level, offsetX, offsetY, offsetZ, x, y, width, height ); }
     SON8_OVERGLAD_DEPR compressed_tex_image( GLenum target, GLint level, GLenum internalformat,
         GLsizei width, GLsizei height, GLsizei depth, GLint border,
         GLsizei imageSize, GLvoid const *data )
@@ -389,20 +389,20 @@ namespace son8::overglad {
         GLsizei imageSize, GLvoid const *data )
     { glCompressedTexImage1D( target, level, internalformat, width, border, imageSize, data ); }
     SON8_OVERGLAD_DEPR compressed_tex_sub_image( GLenum target, GLint level,
-        GLint xoffset,
+        GLint offsetX,
         GLsizei width,
         GLenum format, GLsizei imageSize, GLvoid const *data )
-    { glCompressedTexSubImage1D( target, level, xoffset, width, format, imageSize, data ); }
+    { glCompressedTexSubImage1D( target, level, offsetX, width, format, imageSize, data ); }
     SON8_OVERGLAD_DEPR compressed_tex_sub_image( GLenum target, GLint level,
-        GLint xoffset, GLint yoffset,
+        GLint offsetX, GLint offsetY,
         GLsizei width, GLsizei height,
         GLenum format, GLsizei imageSize, GLvoid *data )
-    { glCompressedTexSubImage2D( target, level, xoffset, yoffset, width, height, format, imageSize, data ); }
+    { glCompressedTexSubImage2D( target, level, offsetX, offsetY, width, height, format, imageSize, data ); }
     SON8_OVERGLAD_DEPR compressed_tex_sub_image( GLenum target, GLint level,
-        GLint xoffset, GLint yoffset, GLint zoffset,
+        GLint offsetX, GLint offsetY, GLint offsetZ,
         GLsizei width, GLsizei height, GLsizei depth,
         GLenum format, GLsizei imageSize, GLvoid *data )
-    { glCompressedTexSubImage3D( target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data ); }
+    { glCompressedTexSubImage3D( target, level, offsetX, offsetY, offsetZ, width, height, depth, format, imageSize, data ); }
 
     // Chapter 4: Per-Fragment Operations and the Framebuffer
 

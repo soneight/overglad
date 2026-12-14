@@ -7,5 +7,5 @@ namespace son8::overglad::dummy_ {
     auto test = info.append( "fg" );
     types::BuffersArray bufferArray{ 8 };
     auto check = bufferArray.size( );
-    auto ghgh = bufferArray[1];
+    auto unused = bufferArray[1];
 }

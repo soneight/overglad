@@ -1,19 +1,19 @@
 #ifndef SON8_OVERGLAD_C3_3_HXX
 #define SON8_OVERGLAD_C3_3_HXX
 
-#ifndef          SON8_OVERGLAD_DEFINED
-#define          SON8_OVERGLAD_DEFINED
-#define      SON8_OVERGLAD_VERSION_1_1
-#define      SON8_OVERGLAD_VERSION_1_5
-#define      SON8_OVERGLAD_VERSION_2_1
-#define      SON8_OVERGLAD_VERSION_3_3
-#define     SON8_OVERGLAD_PROFILE_COMP
+#ifndef           SON8_OVERGLAD_DEFINED
+#define           SON8_OVERGLAD_DEFINED
+#define       SON8_OVERGLAD_VERSION_1_1
+#define       SON8_OVERGLAD_VERSION_1_5
+#define       SON8_OVERGLAD_VERSION_2_1
+#define       SON8_OVERGLAD_VERSION_3_3
+#define      SON8_OVERGLAD_PROFILE_COMP
 #define SON8_OVERGLAD_VERSION 0x0303CBu
-#include      <son8/overglad/v1_1.hxx>
-#include      <son8/overglad/v1_5.hxx>
-#include      <son8/overglad/v2_1.hxx>
-#include      <son8/overglad/v3_3.hxx>
-#endif         //SON8_OVERGLAD_DEFINED
+#include       <son8/overglad/v1_1.hxx>
+#include       <son8/overglad/v1_5.hxx>
+#include       <son8/overglad/v2_1.hxx>
+#include       <son8/overglad/v3_3.hxx>
+#endif                // OVERGLAD GUARD
 
 // empty as compatibility (cb) profile does not introduce new functionality
 

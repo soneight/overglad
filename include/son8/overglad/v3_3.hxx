@@ -1,18 +1,18 @@
 #ifndef SON8_OVERGLAD_V3_3_HXX
 #define SON8_OVERGLAD_V3_3_HXX
 
-#ifndef          SON8_OVERGLAD_DEFINED
-#define          SON8_OVERGLAD_DEFINED
-#define      SON8_OVERGLAD_VERSION_1_1
-#define      SON8_OVERGLAD_VERSION_1_5
-#define      SON8_OVERGLAD_VERSION_2_1
-#define      SON8_OVERGLAD_VERSION_3_3
-#define     SON8_OVERGLAD_PROFILE_CORE
+#ifndef           SON8_OVERGLAD_DEFINED
+#define           SON8_OVERGLAD_DEFINED
+#define       SON8_OVERGLAD_VERSION_1_1
+#define       SON8_OVERGLAD_VERSION_1_5
+#define       SON8_OVERGLAD_VERSION_2_1
+#define       SON8_OVERGLAD_VERSION_3_3
+#define      SON8_OVERGLAD_PROFILE_CORE
 #define SON8_OVERGLAD_VERSION 0x0303CEu
-#include      <son8/overglad/v1_1.hxx>
-#include      <son8/overglad/v1_5.hxx>
-#include      <son8/overglad/v2_1.hxx>
-#endif         //SON8_OVERGLAD_DEFINED
+#include       <son8/overglad/v1_1.hxx>
+#include       <son8/overglad/v1_5.hxx>
+#include       <son8/overglad/v2_1.hxx>
+#endif                // OVERGLAD GUARD
 
 namespace son8::overglad {
     // CORE
@@ -99,13 +99,13 @@ namespace son8::overglad {
 
     // TODO: GetVertexAttribI*
 
-    SON8_OVERGLAD_FUNC is_framebuffer( GLuint framebuffer ) noexcept
-    { return glad_glIsFramebuffer( framebuffer ); }
+    SON8_OVERGLAD_FUNC is_framebuffer( GLuint buffer ) noexcept
+    { return glad_glIsFramebuffer( buffer ); }
 
     // TODO: GetFramebufferAttachmentParameteriv
 
-    SON8_OVERGLAD_FUNC is_renderbuffer( GLuint renderbuffer ) noexcept
-    { return glad_glIsRenderbuffer( renderbuffer ); }
+    SON8_OVERGLAD_FUNC is_renderbuffer( GLuint buffer ) noexcept
+    { return glad_glIsRenderbuffer( buffer ); }
 
     // TODO: GetRenderbufferParameteriv
 
@@ -326,23 +326,23 @@ namespace son8::overglad {
     SON8_OVERGLAD_DEPR primitive_restart_index( GLuint index )
     { glPrimitiveRestartIndex( index ); }
     SON8_OVERGLAD_DEPR draw_arrays_instanced( GLenum mode, GLint first,
-        GLsizei count, GLsizei primcount )
-    { glDrawArraysInstanced( mode, first, count, primcount ); }
+        GLsizei count, GLsizei countPrimary )
+    { glDrawArraysInstanced( mode, first, count, countPrimary ); }
     SON8_OVERGLAD_DEPR draw_elements_instanced( GLenum mode,
-        GLsizei count, GLenum type, GLvoid const *indices, GLsizei primcount )
-    { glDrawElementsInstanced( mode, count, type, indices, primcount ); }
+        GLsizei count, GLenum type, GLvoid const *indices, GLsizei countPrimary )
+    { glDrawElementsInstanced( mode, count, type, indices, countPrimary ); }
     SON8_OVERGLAD_DEPR draw_elements_base_vertex( GLenum mode,
-        GLsizei count, GLenum type, GLvoid const *indices, GLint basevertex )
-    { glDrawElementsBaseVertex( mode, count, type, indices, basevertex ); }
+        GLsizei count, GLenum type, GLvoid const *indices, GLint baseVertex )
+    { glDrawElementsBaseVertex( mode, count, type, indices, baseVertex ); }
     SON8_OVERGLAD_DEPR draw_range_elements_base_vertex( GLenum mode, GLuint start, GLuint end,
-        GLsizei count, GLenum type, GLvoid const *indices, GLint basevertex )
-    { glDrawRangeElementsBaseVertex( mode, start, end, count, type, indices, basevertex ); }
+        GLsizei count, GLenum type, GLvoid const *indices, GLint baseVertex )
+    { glDrawRangeElementsBaseVertex( mode, start, end, count, type, indices, baseVertex ); }
     SON8_OVERGLAD_DEPR draw_elements_instanced_base_vertex( GLenum mode,
-        GLsizei count, GLenum type, GLvoid const *indices, GLsizei primcount, GLint basevertex )
-    { glDrawElementsInstancedBaseVertex( mode, count, type, indices, primcount, basevertex ); }
+        GLsizei count, GLenum type, GLvoid const *indices, GLsizei countPrimary, GLint baseVertex )
+    { glDrawElementsInstancedBaseVertex( mode, count, type, indices, countPrimary, baseVertex ); }
     SON8_OVERGLAD_DEPR multi_draw_elements_base_vertex( GLenum mode,
-        GLsizei const *count, GLenum type, GLvoid const *const *indices, GLsizei primcount, GLint const *basevertex )
-    { glMultiDrawElementsBaseVertex( mode, count, type, indices, primcount, basevertex ); }
+        GLsizei const *count, GLenum type, GLvoid const *const *indices, GLsizei countPrimary, GLint const *baseVertex )
+    { glMultiDrawElementsBaseVertex( mode, count, type, indices, countPrimary, baseVertex ); }
     SON8_OVERGLAD_DEPR bind_buffer_range( GLenum target, GLuint index, GLuint buffer, GLintptr offset, GLsizeiptr size )
     { glBindBufferRange( target, index, buffer, offset, size ); }
     SON8_OVERGLAD_DEPR bind_buffer_base( GLenum target, GLuint index, GLuint buffer )
@@ -351,9 +351,9 @@ namespace son8::overglad {
     { return glMapBufferRange( buffer, offset, length, access ); }
     SON8_OVERGLAD_DEPR flush_mapped_buffer_range( GLuint buffer, GLintptr offset, GLsizeiptr length )
     { glFlushMappedBufferRange( buffer, offset, length ); }
-    SON8_OVERGLAD_DEPR copy_buffer_sub_data( GLenum readtarget, GLenum writetarget,
-        GLintptr readoffset, GLintptr writeoffset, GLsizeiptr size )
-    { glCopyBufferSubData( readtarget, writetarget, readoffset, writeoffset, size ); }
+    SON8_OVERGLAD_DEPR copy_buffer_sub_data( GLenum targetRead, GLenum targetWrite,
+        GLintptr offsetRead, GLintptr offsetWrite, GLsizeiptr size )
+    { glCopyBufferSubData( targetRead, targetWrite, offsetRead, offsetWrite, size ); }
     SON8_OVERGLAD_DEPR gen_vertex_arrays( GLsizei n, GLuint *arrays )
     { glGenVertexArrays( n, arrays ); }
     SON8_OVERGLAD_DEPR delete_vertex_arrays( GLsizei n, GLuint const *arrays )
@@ -433,11 +433,11 @@ namespace son8::overglad {
     SON8_OVERGLAD_DEPR delete_samplers( GLsizei count, GLuint const *samplers )
     { glDeleteSamplers( count, samplers ); }
     SON8_OVERGLAD_DEPR tex_image_multisample( GLenum target, GLsizei samples,
-        GLenum internalformat, GLsizei width, GLsizei height, GLboolean fixedsamplelocations )
-    { glTexImage2DMultisample( target, samples, internalformat, width, height, fixedsamplelocations ); }
+        GLenum internalformat, GLsizei width, GLsizei height, GLboolean isFixedSampleLocations )
+    { glTexImage2DMultisample( target, samples, internalformat, width, height, isFixedSampleLocations ); }
     SON8_OVERGLAD_DEPR tex_image_multisample( GLenum target, GLsizei samples,
-        GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedsamplelocations )
-    { glTexImage3DMultisample( target, samples, internalformat, width, height, depth, fixedsamplelocations ); }
+        GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLboolean isFixedSampleLocations )
+    { glTexImage3DMultisample( target, samples, internalformat, width, height, depth, isFixedSampleLocations ); }
     SON8_OVERGLAD_DEPR tex_buffer( GLenum target, GLenum internalformat, GLuint buffer )
     { glTexBuffer( target, internalformat, buffer ); }
     SON8_OVERGLAD_DEPR tex_parameter_I( GLenum target, GLenum pname, GLint const *params )
@@ -483,12 +483,12 @@ namespace son8::overglad {
     { glDeleteFramebuffers( n, framebuffers ); }
     SON8_OVERGLAD_DEPR gen_framebuffers( GLsizei n, GLuint *framebuffers )
     { glGenFramebuffers( n, framebuffers ); }
-    SON8_OVERGLAD_DEPR bind_renderbuffer( GLenum target, GLuint renderbuffer )
-    { glBindRenderbuffer( target, renderbuffer ); }
-    SON8_OVERGLAD_DEPR delete_renderbuffers( GLsizei n, GLuint const *renderbuffers )
-    { glDeleteRenderbuffers( n, renderbuffers ); }
-    SON8_OVERGLAD_DEPR gen_renderbuffers( GLsizei n, GLuint *renderbuffers )
-    { glGenRenderbuffers( n, renderbuffers ); }
+    SON8_OVERGLAD_DEPR bind_renderbuffer( GLenum target, GLuint buffer )
+    { glBindRenderbuffer( target, buffer ); }
+    SON8_OVERGLAD_DEPR delete_renderbuffers( GLsizei n, GLuint const *buffers )
+    { glDeleteRenderbuffers( n, buffers ); }
+    SON8_OVERGLAD_DEPR gen_renderbuffers( GLsizei n, GLuint *buffers )
+    { glGenRenderbuffers( n, buffers ); }
     SON8_OVERGLAD_DEPR renderbuffer_storage_multisample( GLenum target, GLsizei samples,
         GLenum internalformat, GLsizei width, GLsizei height )
     { glRenderbufferStorageMultisample( target, samples, internalformat, width, height ); }
@@ -496,20 +496,20 @@ namespace son8::overglad {
         GLsizei width, GLsizei height )
     { glRenderbufferStorage( target, internalformat, width, height ); }
     SON8_OVERGLAD_DEPR framebuffer_renderbuffer( GLenum target, GLenum attachment,
-        GLenum renderbuffertarget, GLuint renderbuffer )
-    { glFramebufferRenderbuffer( target, attachment, renderbuffertarget, renderbuffer ); }
+        GLenum bufferTarget, GLuint buffer )
+    { glFramebufferRenderbuffer( target, attachment, bufferTarget, buffer ); }
     SON8_OVERGLAD_DEPR framebuffer_texture( GLenum target, GLenum attachment,
         GLuint texture, GLint level )
     { glFramebufferTexture( target, attachment, texture, level ); }
     SON8_OVERGLAD_DEPR framebuffer_texture_1D( GLenum target, GLenum attachment,
-        GLenum textarget, GLuint texture, GLint level )
-    { glFramebufferTexture1D( target, attachment, textarget, texture, level ); }
+        GLenum textureTarget, GLuint texture, GLint level )
+    { glFramebufferTexture1D( target, attachment, textureTarget, texture, level ); }
     SON8_OVERGLAD_DEPR framebuffer_texture_2D( GLenum target, GLenum attachment,
-        GLenum textarget, GLuint texture, GLint level )
-    { glFramebufferTexture2D( target, attachment, textarget, texture, level ); }
+        GLenum textureTarget, GLuint texture, GLint level )
+    { glFramebufferTexture2D( target, attachment, textureTarget, texture, level ); }
     SON8_OVERGLAD_DEPR framebuffer_texture_3D( GLenum target, GLenum attachment,
-        GLenum textarget, GLuint texture, GLint level, GLint layer )
-    { glFramebufferTexture3D( target, attachment, textarget, texture, level, layer ); }
+        GLenum textureTarget, GLuint texture, GLint level, GLint layer )
+    { glFramebufferTexture3D( target, attachment, textureTarget, texture, level, layer ); }
     SON8_OVERGLAD_DEPR framebuffer_texture_layer( GLenum target, GLenum attachment,
         GLuint texture, GLint level, GLint layer )
     { glFramebufferTextureLayer( target, attachment, texture, level, layer ); }

@@ -1,16 +1,16 @@
 #ifndef SON8_OVERGLAD_V2_1_HXX
 #define SON8_OVERGLAD_V2_1_HXX
 
-#ifndef          SON8_OVERGLAD_DEFINED
-#define          SON8_OVERGLAD_DEFINED
-#define      SON8_OVERGLAD_VERSION_1_1
-#define      SON8_OVERGLAD_VERSION_1_5
-#define      SON8_OVERGLAD_VERSION_2_1
-#define     SON8_OVERGLAD_PROFILE_NONE
+#ifndef           SON8_OVERGLAD_DEFINED
+#define           SON8_OVERGLAD_DEFINED
+#define       SON8_OVERGLAD_VERSION_1_1
+#define       SON8_OVERGLAD_VERSION_1_5
+#define       SON8_OVERGLAD_VERSION_2_1
+#define      SON8_OVERGLAD_PROFILE_NONE
 #define SON8_OVERGLAD_VERSION 0x020100u
-#include      <son8/overglad/v1_1.hxx>
-#include      <son8/overglad/v1_5.hxx>
-#endif         //SON8_OVERGLAD_DEFINED
+#include       <son8/overglad/v1_1.hxx>
+#include       <son8/overglad/v1_5.hxx>
+#endif                // OVERGLAD GUARD
 
 namespace son8::overglad {
     // CORE
@@ -392,8 +392,8 @@ namespace son8::overglad {
     // Chapter 4: Per-Fragment Operations and the Framebuffer
     SON8_OVERGLAD_DEPR stencil_func_separate( GLenum face, GLenum func, GLint ref, GLuint mask )
     { glStencilFuncSeparate( face, func, ref, mask ); }
-    SON8_OVERGLAD_DEPR stencil_op_separate( GLenum face, GLenum sfail, GLenum dpfail, GLenum dppass )
-    { glStencilOpSeparate( face, sfail, dpfail, dppass ); }
+    SON8_OVERGLAD_DEPR stencil_op_separate( GLenum face, GLenum sfail, GLenum dpFail, GLenum dpPass )
+    { glStencilOpSeparate( face, sfail, dpFail, dpPass ); }
     SON8_OVERGLAD_DEPR blend_equation_separate( GLenum modeRGB, GLenum modeAlpha )
     { glBlendEquationSeparate( modeRGB, modeAlpha ); }
     SON8_OVERGLAD_DEPR draw_buffers( GLsizei n, GLenum const *buffers )
