@@ -16,6 +16,35 @@
 
 namespace son8::overglad {
     // CORE
+    SON8_OVERGLAD_FUNC get( state::Boolean4Indexed param, GLuint index ) noexcept -> types::Array4bool {
+        types::Array4bool out;
+        glad_glGetBooleani_v( static_cast< GLenum >( param ), index, out.data( ));
+        return out;
+    }
+    SON8_OVERGLAD_FUNC get( state::IntegerIndexed param, GLuint index ) noexcept -> types::Array1i {
+        types::Array1i out;
+        glad_glGetIntegeri_v( static_cast< GLenum >( param ), index, out.data( ));
+        return out;
+    }
+    SON8_OVERGLAD_FUNC get( state::LongIndexed param, GLuint index ) noexcept -> types::Array1i64 {
+        types::Array1i64 out;
+        glad_glGetInteger64i_v( static_cast< GLenum >( param ), index, out.data( ));
+        return out;
+    }
+    SON8_OVERGLAD_FUNC get( state::StringIndexed param, GLuint index ) noexcept -> types::View {
+        auto const *cStr = reinterpret_cast< char const * >( glad_glGetStringi( static_cast< GLenum >( param ), index ));
+        return cStr != nullptr ? cStr : "";
+    }
+
+    SON8_OVERGLAD_FUNC get( state::IsIndexed capabilityIndexed, GLuint index ) noexcept -> bool {
+        return glad_glIsEnabledi( capabilityIndexed.value( ), index );
+    }
+    SON8_OVERGLAD_PROC mode( state::EnableIndexed capabilityIndexed, GLuint index ) noexcept {
+        glad_glEnablei( capabilityIndexed.value( ), index );
+    }
+    SON8_OVERGLAD_PROC mode( state::DisableIndexed capabilityIndexed, GLuint index ) noexcept {
+        glad_glDisablei( capabilityIndexed.value( ), index );
+    }
 
     // Chapter 2: OpenGL Operation
 
@@ -36,16 +65,7 @@ namespace son8::overglad {
 
     // Chapter 4: Per-Fragment Operations and the Framebuffer
 
-    // TODO: SampleMaski
-
-    // Enablei
-    SON8_OVERGLAD_PROC mode( enums::Enablei enablei, GLuint index ) noexcept
-    { glad_glEnablei( static_cast< GLenum >( enablei.value( ) ), index ); }
-    // Disablei
-    SON8_OVERGLAD_PROC mode( enums::Disablei disablei, GLuint index ) noexcept
-    { glad_glDisablei( static_cast< GLenum >( disablei.value( ) ), index ); }
-
-    // TODO: ColorMaski,ClearBuffer*
+    // TODO: SampleMaski,ColorMaski,ClearBuffer*
 
     // glClampColor: in core has only one target (use compatibility for multiple targets)
     SON8_OVERGLAD_PROC mode( enums::Clamp clamp ) noexcept
@@ -61,12 +81,6 @@ namespace son8::overglad {
     // TODO: QueryCounter,FenceSync,DeleteSync,ClientWaitSync,WaitSync
 
     // Chapter 6: State and State Requests
-
-    // TODO: GetInteger64v,GetBooleani_v,GetIntegeri_v,GetInteger64i_v
-
-    // IsEnabledi
-    SON8_OVERGLAD_FUNC get( enums::Capi target, GLuint index ) noexcept
-    { return glad_glIsEnabledi( static_cast< GLenum >( target ), index ); }
 
     // TODO: GetTexParameterI*
 

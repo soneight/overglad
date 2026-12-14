@@ -5,7 +5,7 @@ namespace son8::overglad::dummy_ {
 
     types::InfoTiny info;
     auto test = info.append( "fg" );
-    types::BuffersArray bufferArray{ -8 };
+    types::BuffersArray bufferArray{ 8 };
     auto check = bufferArray.size( );
     auto ghgh = bufferArray[1];
 }

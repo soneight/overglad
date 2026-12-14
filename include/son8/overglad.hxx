@@ -202,33 +202,6 @@ namespace son8::overglad::enums {
         Edge_Flag_Array         = 0x8079,
 #endif// not core
     }; // enum class `Capability`
-
-#ifdef SON8_OVERGLAD_VERSION_3_3
-    // `Enablei, Disablei, IsEnabledi`
-    enum class Capi : GLenum {
-        Blend = 0x0BE2,
-#   ifdef SON8_OVERGLAD_VERSION_4_3
-        Scissor = 0x0C11,
-#   endif // version 4.3
-    }; // enum class `Capi`
-
-    template< bool IsEnable >
-    class Capi_ {
-        struct Impl {
-            Capi value;
-        };
-        Impl impl;
-    public:
-        static constexpr Capi_::Impl Blend{ Capi::Blend };
-#   ifdef SON8_OVERGLAD_VERSION_4_3
-        static constexpr Capi_::Impl Scissor{ Capi::Scissor };
-#   endif
-        constexpr Capi value( ) const noexcept { return impl.value; }
-    };
-    using Enablei = Capi_< true >;
-    using Disablei = Capi_< false >;
-#endif // version 3.3
-
     // `Hint`
     enum class Care : GLenum {
         Dont    = 0x1100,
@@ -656,19 +629,19 @@ namespace son8::overglad::types {
     template< Object_::Type Type, bool Name = false >
     class Objects final {
         GLuint *data_;
-        GLsizei size_;
+        GLuint size_;
     public:
-        explicit Objects( GLsizei size ) : data_{ new GLuint[size] }, size_{ size } { zero( ); }
+        explicit Objects( GLuint size ) : data_{ new GLuint[size] }, size_{ size } { zero( ); }
         ~Objects( ) { delete [] data_; }
         Objects( Objects && ) = delete;
         Objects( Objects const & ) = delete;
         Objects &operator=( Objects && ) = delete;
         Objects &operator=( Objects const & ) = delete;
-        auto operator[]( GLsizei index ) const { return Object< Type, Name >{ data_[index] }; }
+        auto operator[]( GLuint index ) const { return Object< Type, Name >{ data_[index] }; }
         auto data( ) -> GLuint * { return data_; }
         auto data( ) const -> GLuint const * { return data_; }
         auto size( ) const { return size_; }
-        void zero( ) { for ( GLsizei i = 0u; i < size_; ++i ) data_[i] = 0; }
+        void zero( ) { for ( GLuint i = 0u; i < size_; ++i ) data_[i] = 0; }
         constexpr auto type( ) const { return static_cast< GLenum >( Type ); }
         constexpr auto is_named( ) const noexcept { return Name; }
     }; // class `Objects`
@@ -1068,7 +1041,6 @@ namespace son8::overglad::state {
     using Disable   = Capability_< 0 >;
     using Enable    = Capability_< 1 >;
     using Is        = Capability_< 2 >;
-    // static Is a{ };
     // `GetBoolean`
     enum class Boolean : GLenum {
 #ifdef SON8_OVERGLAD_VERSION_1_1
@@ -1355,16 +1327,16 @@ namespace son8::overglad::state {
 #endif // version 1.1 states
 #ifdef SON8_OVERGLAD_VERSION_1_5
         Max_3D_Texture_Size                             = 0x8073,
-        BlendEquationRGB                                = 0x8009,
+        Blend_Equation_RGB                              = 0x8009,
         Texture_Binding_3D                              = 0x806A,
         Pack_Skip_Images                                = 0x806B,
         Pack_Image_Height                               = 0x806C,
         Unpack_Skip_Images                              = 0x806D,
         Unpack_Image_Height                             = 0x806E,
-        BlendDstRGB                                     = 0x80C8,
-        BlendSrcRGB                                     = 0x80C9,
-        BlendDstAlpha                                   = 0x80CA,
-        BlendSrcAlpha                                   = 0x80CB,
+        Blend_Dst_RGB                                   = 0x80C8,
+        Blend_Src_RGB                                   = 0x80C9,
+        Blend_Dst_Alpha                                 = 0x80CA,
+        Blend_Src_Alpha                                 = 0x80CB,
         Sample_Buffers                                  = 0x80A8,
         Samples                                         = 0x80A9,
         Max_Elements_Vertices                           = 0x80E8,
@@ -1674,6 +1646,105 @@ namespace son8::overglad::state {
         Shading_Language_Version    = 0x8B8C,
 #endif // version 2.1 states
     };
+// indexed requests
+#ifdef SON8_OVERGLAD_VERSION_3_3
+    // `IsEnabledi`
+    template< unsigned Tag >
+    struct CapabilityIndexed_ {
+        static_assert( Tag < 3
+            , "son8::overglad implementation details CapabilityIndexed_ Tag requires to be 0,1, or 2" );
+        // NOTE: must be not scoped
+        enum Enum : GLenum {
+            Blend           = 0x0BE2,
+#   ifdef SON8_OVERGLAD_VERSION_4_3
+            Scissor_Test    = 0x0C11,
+#   endif
+        };
+        constexpr CapabilityIndexed_( ) = delete;
+        constexpr CapabilityIndexed_( Enum init ) : value_{ init } { }
+        constexpr explicit operator GLenum( ) const noexcept { return value_; }
+        constexpr auto value( ) const noexcept -> GLenum { return value_; }
+        constexpr bool operator==( CapabilityIndexed_ other ) const noexcept { return value_ == other.value_; }
+        constexpr bool operator!=( CapabilityIndexed_ other ) const noexcept { return value_ != other.value_; }
+        constexpr bool operator==( GLenum value ) const noexcept { return value_ == value; }
+        constexpr bool operator!=( GLenum value ) const noexcept { return value_ != value; }
+    private:
+        Enum value_;
+    };
+    using DisableIndexed    = Capability_< 0 >;
+    using EnableIndexed     = Capability_< 1 >;
+    using IsIndexed         = Capability_< 2 >;
+
+    enum class Boolean4Indexed : GLenum {
+        Color_Writemask = 0x0C23,
+    };
+
+    enum class LongIndexed : GLenum {
+        Transform_Feedback_Buffer_Start = 0x8C84,
+        Transform_Feedback_Buffer_Size  = 0x8C85,
+        Uniform_Buffer_Start            = 0x8A29,
+        Uniform_Buffer_Size             = 0x8A2A,
+#   ifdef SON8_OVERGLAD_VERSION_4_3
+        Vertex_Binding_Offset           = 0x82D7,
+        Atomic_Counter_Buffer_Start     = 0x92C2,
+        Atomic_Counter_Buffer_Size      = 0x92C3,
+        Shader_Storage_Buffer_Start     = 0x90D4,
+        Shader_Storage_Buffer_Size      = 0x90D5,
+#   endif
+    };
+
+    enum class IntegerIndexed : GLenum {
+        Uniform_Buffer_Binding              = 0x8A28,
+        Transform_Feedback_Buffer_Binding   = 0x8C8F,
+        Sample_Mask_Value                   = 0x8E52,
+#   ifdef SON8_OVERGLAD_VERSION_4_3
+        Blend_Equation_RGB                  = 0x8009,
+        Blend_Dst_RGB                       = 0x80C8,
+        Blend_Src_RGB                       = 0x80C9,
+        Blend_Dst_Alpha                     = 0x80CA,
+        Blend_Src_Alpha                     = 0x80CB,
+        Vertex_Binding_Divisor              = 0x82D6,
+        Vertex_Binding_Stride               = 0x82D8,
+        Blend_Equation_Alpha                = 0x883D,
+        Image_Binding_Name                  = 0x8F3A,
+        Image_Binding_Level                 = 0x8F3B,
+        Image_Binding_Layer                 = 0x8F3D,
+        Image_Binding_Access                = 0x8F3E,
+        Vertex_Binding_Buffer               = 0x8F4F,
+        Image_Binding_Format                = 0x906E,
+        Shader_Storage_Buffer_Binding       = 0x90D3,
+        Max_Compute_Work_Group_Count        = 0x91BE,
+        Max_Compute_Work_Group_Size         = 0x91BF,
+        Atomic_Counter_Buffer_Binding       = 0x92C1,
+#   endif
+    };
+
+    enum class StringIndexed : GLenum {
+        Extensions                  = 0x1F03,
+        Shading_Language_Version    = 0x8B8C,
+#   ifdef SON8_OVERGLAD_VERSION_4_6
+        Spir_V_Extensions           = 0x9553,
+#   endif
+    };
+#endif // version 3.3 indexed states
+
+#ifdef SON8_OVERGLAD_VERSION_4_3
+    enum class BooleanIndexed : GLenum {
+        Image_Binding_Layered   = 0x8F3C,
+    };
+
+    enum class Double2Indexed : GLenum {
+        Depth_Range = 0x0B70,
+    };
+
+    enum class Float4Indexed : GLenum {
+        Viewport    = 0x0BA2,
+    };
+
+    enum class Integer4Indexed : GLenum {
+        Scissor_Box = 0x0C10,
+    };
+#endif // version 4.3 indexed states
 
 } // namespace `son8::overglad::state`
 

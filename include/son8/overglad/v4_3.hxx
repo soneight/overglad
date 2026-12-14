@@ -18,6 +18,26 @@
 
 namespace son8::overglad {
     // CORE
+    SON8_OVERGLAD_FUNC get( state::BooleanIndexed param, GLuint index ) noexcept -> types::Array1bool {
+        types::Array1bool out;
+        glad_glGetBooleani_v( static_cast< GLenum >( param ), index, out.data( ));
+        return out;
+    }
+    SON8_OVERGLAD_FUNC get( state::Double2Indexed param, GLuint index ) noexcept -> types::Array2d {
+        types::Array2d out;
+        glad_glGetDoublei_v( static_cast< GLenum >( param ), index, out.data( ));
+        return out;
+    }
+    SON8_OVERGLAD_FUNC get( state::Float4Indexed param, GLuint index ) noexcept -> types::Array4f {
+        types::Array4f out;
+        glad_glGetFloati_v( static_cast< GLenum >( param ), index, out.data( ));
+        return out;
+    }
+    SON8_OVERGLAD_FUNC get( state::Integer4Indexed param, GLuint index ) noexcept -> types::Array4i {
+        types::Array4i out;
+        glad_glGetIntegeri_v( static_cast< GLenum >( param ), index, out.data( ));
+        return out;
+    }
 
     // Chapter 4: Event Model
 
